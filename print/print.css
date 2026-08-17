@@ -37,23 +37,38 @@ img { display: block; max-width: 100%; }
   min-height: 297mm;
   background: var(--bg);
   margin: 0 auto;
-  padding: 16mm 16mm 20mm;
+  padding: 13mm 14mm 17mm;
   position: relative;
   counter-increment: pg;
   box-shadow: 0 2px 18px rgba(0, 0, 0, 0.12);
 }
 
+.ppage::before {
+  content: "LFY · PORTFOLIO";
+  position: absolute;
+  top: 7mm;
+  right: 14mm;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 7.5pt;
+  letter-spacing: 0.26em;
+  color: var(--ink-3);
+}
+
 .ppage::after {
-  content: counter(pg);
+  content: "林峰仪 · 交互/体验设计师作品集 · " counter(pg);
   position: absolute;
   right: 14mm;
-  bottom: 8mm;
+  bottom: 6mm;
+  left: 14mm;
+  text-align: right;
   font-family: Inter, Arial, sans-serif;
-  font-size: 9pt;
+  font-size: 8pt;
   color: var(--ink-3);
 }
 
 .ppage-narrow { padding: 16mm 14mm 20mm; }
+
+.cover::before, .cover::after { content: none; }
 
 /* ---------- typography ---------- */
 .kicker {
@@ -68,13 +83,13 @@ img { display: block; max-width: 100%; }
 
 h1.page-title { font-size: 30pt; letter-spacing: 0.02em; margin-bottom: 4mm; }
 h2.block-title {
-  font-size: 16pt;
-  margin: 6mm 0 3mm;
+  font-size: 15pt;
+  margin: 4mm 0 2.5mm;
   display: flex;
   align-items: baseline;
   gap: 4mm;
   border-bottom: 1.5pt solid var(--line-soft);
-  padding-bottom: 2mm;
+  padding-bottom: 1.5mm;
 }
 h2.block-title .no {
   font-family: Inter, Arial, sans-serif;
@@ -102,11 +117,16 @@ p.body b { color: var(--ink); }
   border: 1pt solid var(--line-soft);
   border-radius: 3mm;
   overflow: hidden;
-  margin-bottom: 4mm;
+  margin-bottom: 3mm;
   break-inside: avoid;
   page-break-inside: avoid;
 }
-.frame img { width: 100%; height: auto; }
+.frame img {
+  width: auto;
+  max-width: 100%;
+  max-height: 138mm;
+  margin: 0 auto;
+}
 .frame .cap {
   padding: 2mm 3.5mm;
   font-size: 8.5pt;
@@ -115,18 +135,18 @@ p.body b { color: var(--ink); }
 }
 
 /* ---------- stat cards ---------- */
-.stats { display: flex; gap: 4mm; margin: 4mm 0; }
+.stats { display: flex; gap: 4mm; margin: 3mm 0; }
 .stat {
   flex: 1;
   background: var(--panel);
   border: 1pt solid var(--line-soft);
   border-radius: 3mm;
-  padding: 4mm 5mm;
+  padding: 3mm 4mm;
   break-inside: avoid;
 }
 .stat .num {
   font-family: Inter, Arial, sans-serif;
-  font-size: 20pt;
+  font-size: 18pt;
   font-weight: 800;
   color: var(--accent);
   line-height: 1.1;
@@ -135,13 +155,13 @@ p.body b { color: var(--ink); }
 .stat .lab { font-size: 8.5pt; color: var(--ink-2); margin-top: 1.5mm; }
 
 /* ---------- bullets ---------- */
-ul.pts { list-style: none; margin: 2mm 0; }
+ul.pts { list-style: none; margin: 1.5mm 0; }
 ul.pts li {
   position: relative;
   padding-left: 5mm;
   color: var(--ink-2);
-  font-size: 10pt;
-  margin-bottom: 2mm;
+  font-size: 9.5pt;
+  margin-bottom: 1.5mm;
 }
 ul.pts li::before {
   content: "";
@@ -234,6 +254,25 @@ ul.pts li b { color: var(--ink); }
 }
 .toc-item .name { font-size: 13pt; font-weight: 700; }
 .toc-item .desc { color: var(--ink-3); font-size: 9.5pt; }
+.toc-item a { text-decoration: none; color: inherit; display: flex; flex: 1; gap: 5mm; align-items: baseline; }
+.toc-item .pg {
+  margin-left: auto;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 10pt;
+  color: var(--accent);
+  font-weight: 700;
+}
+@media print {
+  .toc-item a::after {
+    content: target-counter(attr(href), page);
+    margin-left: auto;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 10pt;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .toc-item .pg { display: none; }
+}
 
 /* ---------- project head ---------- */
 .proj-head { margin-bottom: 5mm; }
