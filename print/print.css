@@ -1,0 +1,260 @@
+/* ============================================================
+   Print / PDF version — A4 paginated, light theme
+   Open print.html in browser, Ctrl+P -> Save as PDF (A4)
+   ============================================================ */
+
+:root {
+  --ink: #17203a;
+  --ink-2: #3d4a63;
+  --ink-3: #7a8699;
+  --line: #d8deea;
+  --line-soft: #e8ecf4;
+  --accent: #2456d6;
+  --accent-soft: #eaf0ff;
+  --bg: #ffffff;
+  --panel: #f6f8fc;
+  --maxw: 174mm;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  background: #e8ebf1;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  color: var(--ink);
+  font-size: 10.5pt;
+  line-height: 1.7;
+  counter-reset: pg;
+}
+
+img { display: block; max-width: 100%; }
+
+/* ---------- A4 page ---------- */
+.ppage {
+  width: 210mm;
+  min-height: 297mm;
+  background: var(--bg);
+  margin: 0 auto;
+  padding: 16mm 16mm 20mm;
+  position: relative;
+  counter-increment: pg;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.12);
+}
+
+.ppage::after {
+  content: counter(pg);
+  position: absolute;
+  right: 14mm;
+  bottom: 8mm;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 9pt;
+  color: var(--ink-3);
+}
+
+.ppage-narrow { padding: 16mm 14mm 20mm; }
+
+/* ---------- typography ---------- */
+.kicker {
+  font-size: 8pt;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  font-family: Inter, Arial, sans-serif;
+  margin-bottom: 3mm;
+}
+
+h1.page-title { font-size: 30pt; letter-spacing: 0.02em; margin-bottom: 4mm; }
+h2.block-title {
+  font-size: 16pt;
+  margin: 6mm 0 3mm;
+  display: flex;
+  align-items: baseline;
+  gap: 4mm;
+  border-bottom: 1.5pt solid var(--line-soft);
+  padding-bottom: 2mm;
+}
+h2.block-title .no {
+  font-family: Inter, Arial, sans-serif;
+  color: var(--accent);
+  font-size: 12pt;
+}
+h3.item-title { font-size: 12pt; margin: 4mm 0 2mm; }
+
+p.body { color: var(--ink-2); margin-bottom: 2.5mm; }
+p.body b { color: var(--ink); }
+
+/* ---------- layout helpers ---------- */
+.row { display: flex; gap: 6mm; align-items: flex-start; }
+.col { flex: 1; min-width: 0; }
+.col-40 { flex: 0 0 40%; }
+.col-55 { flex: 0 0 55%; }
+.col-45 { flex: 0 0 45%; }
+.col-50 { flex: 1 1 50%; min-width: 0; }
+
+.mt { margin-top: 5mm; }
+
+/* ---------- frames ---------- */
+.frame {
+  background: var(--panel);
+  border: 1pt solid var(--line-soft);
+  border-radius: 3mm;
+  overflow: hidden;
+  margin-bottom: 4mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.frame img { width: 100%; height: auto; }
+.frame .cap {
+  padding: 2mm 3.5mm;
+  font-size: 8.5pt;
+  color: var(--ink-3);
+  border-top: 1pt solid var(--line-soft);
+}
+
+/* ---------- stat cards ---------- */
+.stats { display: flex; gap: 4mm; margin: 4mm 0; }
+.stat {
+  flex: 1;
+  background: var(--panel);
+  border: 1pt solid var(--line-soft);
+  border-radius: 3mm;
+  padding: 4mm 5mm;
+  break-inside: avoid;
+}
+.stat .num {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 20pt;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.stat .num small { font-size: 10pt; }
+.stat .lab { font-size: 8.5pt; color: var(--ink-2); margin-top: 1.5mm; }
+
+/* ---------- bullets ---------- */
+ul.pts { list-style: none; margin: 2mm 0; }
+ul.pts li {
+  position: relative;
+  padding-left: 5mm;
+  color: var(--ink-2);
+  font-size: 10pt;
+  margin-bottom: 2mm;
+}
+ul.pts li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 4.5pt;
+  width: 2.2mm; height: 2.2mm;
+  border-radius: 0.6mm;
+  background: var(--accent);
+}
+ul.pts li b { color: var(--ink); }
+
+/* ---------- role / tags ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: 2mm; margin: 3mm 0; }
+.tag {
+  font-size: 8pt;
+  padding: 1.2mm 3.5mm;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1pt solid #c9d8ff;
+}
+.role {
+  font-size: 9.5pt;
+  color: var(--ink-3);
+  margin: 2mm 0 1mm;
+}
+.role b { color: var(--ink-2); }
+
+/* ---------- annotation callout ---------- */
+.callout {
+  border-left: 3pt solid var(--accent);
+  background: var(--accent-soft);
+  padding: 3mm 4.5mm;
+  border-radius: 0 2mm 2mm 0;
+  font-size: 9.5pt;
+  color: var(--ink-2);
+  margin: 3mm 0;
+  break-inside: avoid;
+}
+.callout b { color: var(--ink); }
+
+/* ---------- cover ---------- */
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    radial-gradient(120mm 90mm at 90% -10%, rgba(36, 86, 214, 0.10), transparent 60%),
+    #ffffff;
+}
+.cover .role-line {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11pt;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8mm;
+}
+.cover h1 { font-size: 52pt; letter-spacing: 0.06em; }
+.cover h2 { font-size: 20pt; font-weight: 600; color: var(--ink-2); margin-top: 2mm; }
+.cover .meta { margin-top: 12mm; font-size: 10.5pt; color: var(--ink-2); }
+.cover .meta div { margin-bottom: 1.5mm; }
+.cover .meta b { color: var(--ink); font-family: Inter, Arial, sans-serif; }
+.cover .avatar {
+  position: absolute;
+  right: 20mm;
+  top: 40mm;
+  width: 62mm;
+  border-radius: 6mm;
+  overflow: hidden;
+  border: 1pt solid var(--line);
+  box-shadow: 0 8mm 20mm rgba(23, 32, 58, 0.18);
+}
+
+/* ---------- TOC ---------- */
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: 5mm;
+  padding: 4mm 0;
+  border-bottom: 1pt solid var(--line-soft);
+}
+.toc-item .no {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 16pt;
+  font-weight: 800;
+  color: var(--accent);
+  width: 14mm;
+}
+.toc-item .name { font-size: 13pt; font-weight: 700; }
+.toc-item .desc { color: var(--ink-3); font-size: 9.5pt; }
+
+/* ---------- project head ---------- */
+.proj-head { margin-bottom: 5mm; }
+.proj-head .title { font-size: 20pt; font-weight: 800; }
+.proj-head .sub { color: var(--ink-2); font-size: 10.5pt; margin-top: 1.5mm; }
+
+/* ---------- print rules ---------- */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body { background: #fff; }
+  .ppage {
+    box-shadow: none;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .ppage:last-child { break-after: auto; page-break-after: auto; }
+  .frame, .stat, .callout, .proj-head, .stats, .row { break-inside: avoid; page-break-inside: avoid; }
+  .no-break { break-inside: avoid; page-break-inside: avoid; }
+}
